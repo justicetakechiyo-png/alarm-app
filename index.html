@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アラームアプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⏰ アラーム</h1>
+    </header>
+
+    <section class="clock-section">
+      <div id="clock">00:00:00</div>
+      <div id="date"></div>
+    </section>
+
+    <section class="add-alarm-section">
+      <h2>アラームを追加</h2>
+      <div class="add-alarm-form">
+        <input type="time" id="alarm-time" />
+        <input type="text" id="alarm-label" placeholder="ラベル（任意）" maxlength="30" />
+        <button id="add-btn" onclick="addAlarm()">追加</button>
+      </div>
+    </section>
+
+    <section class="alarms-section">
+      <h2>設定中のアラーム</h2>
+      <ul id="alarm-list">
+        <li class="no-alarms">アラームがありません</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- 通知モーダル -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-icon">⏰</div>
+      <h2 id="modal-title">アラーム！</h2>
+      <p id="modal-label"></p>
+      <button onclick="dismissAlarm()">閉じる</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
